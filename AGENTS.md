@@ -1,0 +1,2 @@
+# DePix.Center frontend
+Standalone client. No provider credentials, real quotes, address collection, signing, payment or live conversion in public frontend. Use approved AtlasCore API contracts behind server-side tenant auth. Wallet owner signs externally; no seed in backend.

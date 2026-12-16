@@ -1,0 +1,2 @@
+# AC pilot boundaries
+DePix.Center exposes a specialist user journey for BRL and Liquid DePix. AtlasCore Engine selects approved rail, validates amount/asset/limits and lifecycle; AtlasWallet Core can serve watch-only wallet metadata when authorized; user-controlled external compatible wallet is permitted. Provider activation remains gated by commercial agreement, account, identity, settlement and validated technical contracts. No active provider or legal permission inferred from this demo.

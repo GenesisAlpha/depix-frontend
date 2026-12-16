@@ -1,0 +1,1 @@
+import test from "node:test";import assert from "node:assert/strict";import {cents} from "./domain.js";test("valores em centavos",()=>{assert.equal(cents("25,50"),2550);assert.equal(cents("10"),1000);for(const x of ["9,99","0","1e3","10.00","5000,01","10,999"])assert.throws(()=>cents(x));});
