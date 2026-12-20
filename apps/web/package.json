@@ -1,10 +1,10 @@
 {
-  "name": "depix-web",
-  "version": "0.2.0",
+  "name": "depix-experience",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test domain.test.js app.test.js && node --check app.js && node --check visuals.js",
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "test": "node --test app.test.js domain.test.js experience.test.js && node --check experience.js && node --check motion.js"
   }
 }

@@ -1,5 +1,20 @@
-# DePiX.Center — demonstrative application v0.2
-Static Portuguese product interface, conversion direction/amount choices, session-only simulation history, route scope, mobile navigation, theme and motion preferences. No real quotes, accounts, wallet addresses, provider connections, payments or transfers. Existing integer-cent contract preserved. No dependency install required.
+# DePiX.Center — AtlasCore Experience V1.0
 
-Run: `npm test` in apps/web; serve locally using a simple HTTP server. Vercel root directory: apps/web, framework Other, output directory "dist".
-Visuals: React Bits SpotlightCard falloff adapted from the user's fork (see visuals.js and REACT-BITS-LICENSE.txt); original native Canvas orbital visual. No additional libraries or tracking.
+Public presentation release approved on 2026-12-20. The approved scope is the visual product experience, not an operational financial service.
+
+## Routes
+- / — landing page
+- /login/ — sign-in preview
+- /registo/ — registration preview
+- /recuperar/ — access recovery preview
+- /app/ — interactive demonstrative dashboard
+
+No authentication, real balances, wallet connections, provider calls, charges, QR codes or fund movement. Authentication fields disabled intentionally. No user data storage. DePiX's sample conversion uses integer cents and session-memory simulation. The public experience remains noindex until live service is approved.
+
+## Build
+`npm test && npm run build` — Node 24, dependency-free runtime, output `dist`. Existing earlier demo files remain in the repository and the legacy UI is available as `/legacy.html` where applicable.
+
+## Visual system
+Original generated hero artwork based on owner-approved own-design reference, optimized WebP; local Inter font (OFL); responsive HTML/CSS with custom metallic marks, glass panels, spotlight edge lighting inspired by React Bits Magic Bento and SpotlightCard, specular buttons, Canvas motion, visibility and reduced-motion handling. No third-party runtime scripts; native DOM chosen to preserve deployed static app architecture. Remotion/HyperFrames are not runtime dependencies. The hero artwork is a pre-rendered 3D image with live animation, not a real-time 3D mesh.
+
+Official architecture: https://github.com/AtlasGlobal-Tech/atlascore-docs . Integration must use approved AtlasCore/Atlas ID contracts and tenant-scoped server-side auth. The deployed UI is not evidence of operational backend readiness.
