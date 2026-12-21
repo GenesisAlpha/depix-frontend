@@ -1,0 +1,26 @@
+{
+  "id": "/app/",
+  "name": "DePiX.Center",
+  "short_name": "DePiX.Center",
+  "description": "Pix, DePiX e Liquid · demonstração sem operações financeiras",
+  "lang": "pt-BR",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#091718",
+  "theme_color": "#091718",
+  "icons": [
+    {
+      "src": "/assets/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
