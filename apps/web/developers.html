@@ -85,6 +85,7 @@ Idempotency-Key: order-2027-0001</pre></div>
         <li><strong>Idempotência:</strong> repetir o mesmo <code>externalId</code> com o mesmo payload devolve <code>200</code> com o mesmo <code>checkoutToken</code>, <code>paymentCode</code> (QR/copia-e-cola persistido) e <code>expiresAt</code>, sem gerar nova cobrança. Payload divergente devolve <code>409 idempotency_conflict</code>.</li>
         <li><strong>Resiliência (sem duplicação):</strong> em timeout ou resultado ambíguo do PSP, o Engine registra <code>status: "ambiguous"</code> (<code>202</code>) e <strong>nunca</strong> reencaminha automaticamente para outro PSP; reconcilie pela mesma chave de idempotência.</li>
         <li><strong>Limites do Piloto:</strong> exige <code>REAL_OPS_ENABLED=true</code> + organização explicitamente na allowlist <code>REAL_OPS_TENANTS</code> + respeito aos tetos <code>PILOT_MAX_CHARGE_MINOR</code> (por operação) e <code>PILOT_DAILY_VOLUME_MINOR</code> (24h por tenant).</li>
+        <li><strong>Provedores &amp; Limitação Honesta PixGo:</strong> <strong>FlipDePiX</strong> é o provedor primário com liquidação DePiX via API diretamente para a Master Reception Wallet institucional <code>PC_WIN</code> (<code>cmxqa7rwd031101lrikjyglln</code>). <strong>PixGo</strong> opera via API apenas para cobranças PIX em BRL (mín. R$ 10,00); a liquidação/conversão DePiX na PixGo ocorre exclusivamente pelo painel web PixGo com OTP da Direção (nunca automática via API PixGo).</li>
       </ul>
     </section>
 
