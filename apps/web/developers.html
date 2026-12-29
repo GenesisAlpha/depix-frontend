@@ -30,7 +30,7 @@
     <div class="sidebottom">
       <a href="https://depix.center/">Site institucional ↗</a>
       <a href="https://atlascore.digital/">AtlasCore ↗</a>
-      <a href="/api/engine?action=health">Status do Engine ↗</a>
+      <a href="/api/engine?action=health">Status da API ↗</a>
     </div>
   </aside>
   <main class="main">
@@ -47,8 +47,8 @@
 
     <section id="visao-geral" class="card sectiongap">
       <div class="cardhead"><h1>Portal de Desenvolvedores · DePiX.Center</h1></div>
-      <p>O Portal de Desenvolvedores DePiX.Center documenta a API <strong>/v1</strong> do AtlasCore Engine para conversão Pix ↔ DePiX, cobranças, checkout multi-brand neutro e links de pagamento.</p>
-      <div class="notice sectiongap"><strong>Ambiente demonstrativo:</strong> operações financeiras reais estão desligadas (<code>financialEnabled: false</code>). Nenhuma cobrança real é gerada. Use este portal para integração e homologação.</div>
+      <p>O Portal de Desenvolvedores DePiX.Center documenta a API <strong>/v1</strong> da AtlasCore para conversão Pix ↔ DePiX, cobranças, checkout multi-brand neutro e links de pagamento.</p>
+      <div class="notice sectiongap"><strong>Ambiente de homologação:</strong> operações financeiras reais permanecem sob aprovação comercial. Recursos não monetários e integração de homologação estão disponíveis.</div>
       <div class="inline sectiongap">
         <a class="btn secondary" href="#autenticacao">Começar pela autenticação</a>
         <a class="btn primary" href="#cobrancas">Criar primeira cobrança</a>
@@ -84,7 +84,7 @@ Idempotency-Key: order-2027-0001</pre></div>
       <ul>
         <li><strong>Idempotência:</strong> repetir o mesmo <code>externalId</code> com o mesmo payload devolve <code>200</code> com o mesmo <code>checkoutToken</code>, <code>paymentCode</code> (QR/copia-e-cola persistido) e <code>expiresAt</code>, sem gerar nova cobrança. Payload divergente devolve <code>409 idempotency_conflict</code>.</li>
         <li><strong>Resiliência (sem duplicação):</strong> em timeout ou resultado ambíguo do PSP, o Engine registra <code>status: "ambiguous"</code> (<code>202</code>) e <strong>nunca</strong> reencaminha automaticamente para outro PSP; reconcilie pela mesma chave de idempotência.</li>
-        <li><strong>Limites do Piloto:</strong> exige <code>REAL_OPS_ENABLED=true</code> + organização explicitamente na allowlist <code>REAL_OPS_TENANTS</code> + respeito aos tetos <code>PILOT_MAX_CHARGE_MINOR</code> (por operação) e <code>PILOT_DAILY_VOLUME_MINOR</code> (24h por tenant).</li>
+        <li><strong>Operação Real Controlada:</strong> a ativação de cobranças financeiras reais exige aprovação comercial explícita da organização e respeito aos limites operacionais ativos.</li>
         <li><strong>Provedores &amp; Limitação Honesta PixGo:</strong> <strong>FlipDePiX</strong> é o provedor primário com liquidação DePiX via API diretamente para a Master Reception Wallet institucional <code>PC_WIN</code> (<code>cmxqa7rwd031101lrikjyglln</code>). <strong>PixGo</strong> opera via API apenas para cobranças PIX em BRL (mín. R$ 10,00); a liquidação/conversão DePiX na PixGo ocorre exclusivamente pelo painel web PixGo com OTP da Direção (nunca automática via API PixGo).</li>
       </ul>
     </section>
@@ -160,8 +160,8 @@ Idempotency-Key: order-2027-0001</pre></div>
           <tr><td><code>401</code></td><td>Sessão Atlas ID necessária</td><td>Autenticar via /acesso/</td></tr>
           <tr><td><code>403</code></td><td>Acesso negado pela política de organização/papel</td><td>Verificar RBAC e allowlist</td></tr>
           <tr><td><code>409</code></td><td>Conflito de idempotência</td><td>Usar o mesmo externalId e payload</td></tr>
-          <tr><td><code>501</code></td><td>Endpoint não publicado no Engine</td><td>Verificar schemaVersion e contrato</td></tr>
-          <tr><td><code>503</code></td><td>Operações desativadas ou Engine indisponível</td><td>Tentar novamente mais tarde</td></tr>
+          <tr><td><code>501</code></td><td>Funcionalidade indisponível nesta rota</td><td>Consultar documentação da API ativa</td></tr>
+          <tr><td><code>503</code></td><td>Operação temporariamente indisponível</td><td>Tentar novamente mais tarde</td></tr>
         </tbody>
       </table></div>
     </section>
